@@ -1,0 +1,3 @@
+*.ani binary
+*.cur binary
+*.inf text eol=crlf

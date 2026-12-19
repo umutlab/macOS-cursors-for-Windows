@@ -1,3 +1,15 @@
+# UMT Classic for Windows
+
+[Download UMT Classic](https://github.com/umutlab/macOS-cursors-for-Windows/releases/tag/umt-v1.0.0) · [Kurulum / Installation](UMT/README.md)
+
+![UMT Classic cursor preview](UMT/Preview.png)
+
+This fork adds 17 macOS-inspired pointer roles at 32, 48, 64 and 96 px. Both blue activity indicators animate at 15 fps. The original packs remain below.
+
+To rebuild from the repository root, run `npm ci --prefix tools/umt` and `node tools/umt/build.mjs`. On Windows run `./tools/umt/check.ps1` in PowerShell to load each cursor without changing your settings.
+
+---
+
 ![macOS Cursors Megapack for Windows](https://github.com/antiden/macOS-cursors-for-Windows/blob/main/screenshot.jpg)
 
 # macOS Cursors Megapack for Windows
