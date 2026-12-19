@@ -38,3 +38,20 @@ foreach ($f in ($files | Where-Object Extension -eq '.ani')) {
   if ($offset -ne $b.Length) {throw "Unexpected length in $f"}
 }
 "INF order, source lists and animation frames verified."
+
+# Check visible height at half opacity, excluding transparent canvas padding.
+$arrow = [IO.File]::ReadAllBytes("$PSScriptRoot/../../UMT/Normal.cur")
+foreach ($i in 0..3) {
+  $entry = 6 + 16*$i
+  $width = $arrow[$entry]
+  $pixels = [BitConverter]::ToUInt32($arrow,($entry+12)) + 40
+  $height = 0
+  for ($y=0; $y -lt $width; $y++) {
+    for ($x=0; $x -lt $width; $x++) {
+      if ($arrow[$pixels+4*($width*$y+$x)+3] -ge 128) { $height++; break }
+    }
+  }
+  $target = @(16,25,33,50)[$i]
+  if ([Math]::Abs($height-$target) -gt 1) {throw "Unexpected arrow height at $width px"}
+  "Canvas $width px, visible arrow height $height px"
+}

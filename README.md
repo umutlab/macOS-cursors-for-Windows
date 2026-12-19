@@ -1,6 +1,6 @@
 # UMT Classic for Windows
 
-[Download UMT Classic](https://github.com/umutlab/macOS-cursors-for-Windows/releases/tag/umt-v1.0.0) · [Kurulum / Installation](UMT/README.md)
+[Download UMT Classic Normal](https://github.com/umutlab/macOS-cursors-for-Windows/releases/tag/umt-v1.1.0) · [Kurulum / Installation](UMT/README.md)
 
 ![UMT Classic cursor preview](UMT/Preview.png)
 

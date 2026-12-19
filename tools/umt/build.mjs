@@ -49,11 +49,14 @@ function numbers(n,...values){
 const u32=(...v)=>numbers(4,...v), u16=(...v)=>numbers(2,...v)
 const svg=s=>B.from(`<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 32 32">${s}</svg>`)
 async function cursor(s,x,y){
+  // Match Sierra Normal while keeping each original click position fixed.
+  const scale=0.66
+  const artwork=`<g transform="translate(${x} ${y}) scale(${scale}) translate(${-x} ${-y})">${s}</g>`
   const sizes=[32,48,64,96]
   const dir=[],images=[]
   let offset=6+sizes.length*16
   for(const n of sizes){
-    const pixels=await sharp(svg(s)).resize(n).ensureAlpha().raw().toBuffer()
+    const pixels=await sharp(svg(artwork)).resize(n).ensureAlpha().raw().toBuffer()
     const hx=Math.round(x*n/32),hy=Math.round(y*n/32)
     assert(pixels[4*(hy*n+hx)+3]>0, 'Hotspot outside artwork')
     const mask=B.alloc(Math.ceil(n/32)*4*n),rgba=B.alloc(n*n*4)
@@ -102,10 +105,10 @@ CopyFiles=Files
 AddReg=Scheme
 
 [DestinationDirs]
-Files=10,"Cursors\UMT-Classic"
+Files=10,"Cursors\UMT-Classic-Normal"
 
 [SourceDisksNames]
-1="UMT Classic"
+1="UMT Classic Normal"
 
 [SourceDisksFiles]
 ${files.map(f=>f+'=1').join('\n')}
@@ -114,7 +117,7 @@ ${files.map(f=>f+'=1').join('\n')}
 ${files.join('\n')}
 
 [Scheme]
-HKCU,"Control Panel\Cursors\Schemes","UMT Classic",0x00020000,"${files.map(f=>'%10%\\Cursors\\UMT-Classic\\'+f).join(',')}"
+HKCU,"Control Panel\Cursors\Schemes","UMT Classic Normal",0x00020000,"${files.map(f=>'%10%\\Cursors\\UMT-Classic-Normal\\'+f).join(',')}"
 `
 save('UMT/Install.inf',inf.replaceAll('\n','\r\n'))
 const panel=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="510">
@@ -125,7 +128,7 @@ const panel=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="510">
 <text x="40" y="68" font-size="24" font-weight="600" letter-spacing="5">UMT</text>
 <text x="36" y="135" font-size="62" font-weight="700">Classic</text>
 <g transform="translate(101 181) scale(9)">${arrow}</g>
-<text x="40" y="469" font-size="20">Windows  /  1.0</text>
+<text x="40" y="469" font-size="20">Windows  /  1.1  Normal</text>
 ${tiles.map((s,i)=>`<g transform="translate(${380+i%6*132} ${46+Math.floor(i/6)*150})"><g transform="translate(30 0) scale(2.25)">${s}</g><text x="66" y="103" fill="#233b60" text-anchor="middle" font-size="17">${roles[i][0]}</text></g>`).join('')}
 </g></svg>`
 await sharp(B.from(panel)).png().toFile('UMT/Preview.png')

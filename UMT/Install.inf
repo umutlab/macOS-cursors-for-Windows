@@ -11,10 +11,10 @@ CopyFiles=Files
 AddReg=Scheme
 
 [DestinationDirs]
-Files=10,"Cursors\UMT-Classic"
+Files=10,"Cursors\UMT-Classic-Normal"
 
 [SourceDisksNames]
-1="UMT Classic"
+1="UMT Classic Normal"
 
 [SourceDisksFiles]
 Normal.cur=1
@@ -55,4 +55,4 @@ Location.cur
 Person.cur
 
 [Scheme]
-HKCU,"Control Panel\Cursors\Schemes","UMT Classic",0x00020000,"%10%\Cursors\UMT-Classic\Normal.cur,%10%\Cursors\UMT-Classic\Help.cur,%10%\Cursors\UMT-Classic\Working.ani,%10%\Cursors\UMT-Classic\Busy.ani,%10%\Cursors\UMT-Classic\Precision.cur,%10%\Cursors\UMT-Classic\Text.cur,%10%\Cursors\UMT-Classic\Pen.cur,%10%\Cursors\UMT-Classic\Unavailable.cur,%10%\Cursors\UMT-Classic\Vertical.cur,%10%\Cursors\UMT-Classic\Horizontal.cur,%10%\Cursors\UMT-Classic\NWSE.cur,%10%\Cursors\UMT-Classic\NESW.cur,%10%\Cursors\UMT-Classic\Move.cur,%10%\Cursors\UMT-Classic\Alternate.cur,%10%\Cursors\UMT-Classic\Link.cur,%10%\Cursors\UMT-Classic\Location.cur,%10%\Cursors\UMT-Classic\Person.cur"
+HKCU,"Control Panel\Cursors\Schemes","UMT Classic Normal",0x00020000,"%10%\Cursors\UMT-Classic-Normal\Normal.cur,%10%\Cursors\UMT-Classic-Normal\Help.cur,%10%\Cursors\UMT-Classic-Normal\Working.ani,%10%\Cursors\UMT-Classic-Normal\Busy.ani,%10%\Cursors\UMT-Classic-Normal\Precision.cur,%10%\Cursors\UMT-Classic-Normal\Text.cur,%10%\Cursors\UMT-Classic-Normal\Pen.cur,%10%\Cursors\UMT-Classic-Normal\Unavailable.cur,%10%\Cursors\UMT-Classic-Normal\Vertical.cur,%10%\Cursors\UMT-Classic-Normal\Horizontal.cur,%10%\Cursors\UMT-Classic-Normal\NWSE.cur,%10%\Cursors\UMT-Classic-Normal\NESW.cur,%10%\Cursors\UMT-Classic-Normal\Move.cur,%10%\Cursors\UMT-Classic-Normal\Alternate.cur,%10%\Cursors\UMT-Classic-Normal\Link.cur,%10%\Cursors\UMT-Classic-Normal\Location.cur,%10%\Cursors\UMT-Classic-Normal\Person.cur"
